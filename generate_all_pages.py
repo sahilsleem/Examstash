@@ -175,7 +175,7 @@ def build_head(title, description, canonical_url, og_title=None, og_desc=None, e
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
 <link rel="apple-touch-icon" href="/assets/icons/icon.svg">
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=8">
 <script defer src="/assets/js/analytics.js"></script>
 </head>"""
 
@@ -208,8 +208,12 @@ def main():
                         meta_desc = soup.find("meta", attrs={"name": "description"})
                         page_desc = meta_desc["content"].strip() if meta_desc and "content" in meta_desc.attrs else f"View or download {title} for {prog['short_name']} at Islamia College."
                         
+                        m_local_pdf = re.search(r'href=[\x22\x27](/assets/papers/[^\x22\x27\s>]+\.pdf)[\x22\x27]', c)
+                        m_local_img = re.search(r'src=[\x22\x27](/assets/papers/[^\x22\x27\s>]+\.(?:jpg|jpeg|png|webp))[\x22\x27]', c)
                         m_drive = re.search(r'href=[\x22\x27](https://drive\.google\.com/[^\x22\x27\s>]+)[\x22\x27]', c)
                         drive_link = m_drive.group(1) if m_drive else "#"
+                        local_pdf = m_local_pdf.group(1) if m_local_pdf else None
+                        local_img = m_local_img.group(1) if m_local_img else None
                         
                         is_syllabus = "syllabus" in d.lower()
                         
@@ -219,6 +223,8 @@ def main():
                             "page_title": page_title,
                             "page_desc": page_desc,
                             "drive_link": drive_link,
+                            "local_pdf": local_pdf,
+                            "local_img": local_img,
                             "url": f"/{slug}/{sem}/{d}/"
                         }
                         
@@ -470,14 +476,32 @@ def main():
                 sub_desc = sub["page_desc"]
                 sub_canonical = f"https://examstash.online/{slug}/{sem}/{sub['slug']}/"
                 
-                m_id = re.search(r'/file/d/([a-zA-Z0-9_-]+)', sub['drive_link'])
-                if m_id:
-                    file_id = m_id.group(1)
-                    preview_url = f"https://drive.google.com/file/d/{file_id}/preview"
-                    download_url = f"https://drive.google.com/uc?export=download&id={file_id}"
+                if sub.get("local_img"):
+                    img_url = sub["local_img"]
+                    pdf_url = sub.get("local_pdf") or img_url
+                    viewer_html = f"""<div class="paper-view">
+  <a href="{img_url}" target="_blank" rel="noopener"><img src="{img_url}" alt="{sub['title']}" loading="lazy"></a>
+</div>
+<div class="pdf-actions">
+  <a class="upload-btn" href="{pdf_url}" download>Download PDF ⬇</a>
+  <a class="upload-btn" href="{img_url}" target="_blank" rel="noopener">Full Image ↗</a>
+</div>"""
                 else:
-                    preview_url = sub['drive_link']
-                    download_url = sub['drive_link']
+                    m_id = re.search(r'/file/d/([a-zA-Z0-9_-]+)', sub['drive_link'])
+                    if m_id:
+                        file_id = m_id.group(1)
+                        preview_url = f"https://drive.google.com/file/d/{file_id}/preview"
+                        download_url = f"https://drive.google.com/uc?export=download&id={file_id}"
+                    else:
+                        preview_url = sub['drive_link']
+                        download_url = sub['drive_link']
+                    viewer_html = f"""<div class="pdf-frame">
+  <iframe src="{preview_url}" loading="lazy" allow="autoplay; fullscreen" title="{sub['title']} PDF Reader"></iframe>
+</div>
+<div class="pdf-actions">
+  <a class="upload-btn" href="{download_url}">Download PDF ⬇</a>
+  <a class="upload-btn" href="{sub['drive_link']}" target="_blank" rel="noopener">Open in Drive ↗</a>
+</div>"""
 
                 wa_msg = f"📄 {sub['title']} ({short_name} {sem_display})\nDownload paper on ExamStash: {sub_canonical}"
                 sub_footer = build_footer(wa_msg, sub_canonical)
@@ -494,13 +518,7 @@ def main():
 <p class="college">Islamia College of Science &amp; Commerce, Srinagar</p>
 <p class="bc"><a href="/">Home</a> › <a href="/{slug}/">{short_name}</a> › <a href="/{slug}/{sem}/">{sem_display}</a> › {sub['title']}</p>
 <h1>{sub['title']}</h1>
-<div class="pdf-frame">
-  <iframe src="{preview_url}" loading="lazy" allow="autoplay; fullscreen" title="{sub['title']} PDF Reader"></iframe>
-</div>
-<div class="pdf-actions">
-  <a class="upload-btn" href="{download_url}">Download PDF ⬇</a>
-  <a class="upload-btn" href="{sub['drive_link']}" target="_blank" rel="noopener">Open in Drive ↗</a>
-</div>
+{viewer_html}
 {sub_footer}
 </main>
 </body>
@@ -656,7 +674,7 @@ def main():
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
 <link rel="apple-touch-icon" href="/assets/icons/icon.svg">
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=8">
 <script defer src="/assets/js/analytics.js"></script>
 </head>"""
     notfound_body = f"""<body>

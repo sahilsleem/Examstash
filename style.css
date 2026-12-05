@@ -17,9 +17,11 @@ h2{margin:28px 0 2px;font-size:20px;line-height:1.2;color:var(--text)}
 .r{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
 .r b{font-weight:400;min-width:0;overflow-wrap:break-word}
 .r i{font:13px Verdana,sans-serif;font-style:normal;white-space:nowrap;margin-left:auto;flex-shrink:0;color:var(--badge)}
-.pdf-frame{width:100%;height:520px;margin:20px 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#000}
+.pdf-frame,.paper-view{width:100%;margin:20px 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#000}
+.pdf-frame{height:520px}
 @media (min-width:600px){.pdf-frame{height:640px}}
 .pdf-frame iframe{width:100%;height:100%;border:none;display:block}
+.paper-view img{width:100%;height:auto;display:block}
 .pdf-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 24px}
 footer{margin-top:40px;font:13px Verdana,sans-serif;text-align:center}
 footer a{text-decoration:underline}

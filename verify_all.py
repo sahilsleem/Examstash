@@ -62,7 +62,7 @@ def check_2_links():
                         target = href.lstrip("/")
                         if target == "" or target == "/":
                             target_file = "index.html"
-                        elif target.endswith(".html"):
+                        elif target.endswith(".html") or os.path.isfile(target):
                             target_file = target
                         else:
                             target_file = os.path.join(target, "index.html")
@@ -99,16 +99,16 @@ def check_3_counts():
         soup = BeautifulSoup(f.read(), "html.parser")
         
     expected = {
-        "/common-courses/": "40 papers · 16 syllabi",
+        "/common-courses/": "43 papers · 16 syllabi",
         "/bca/": "4 papers",
         "/bsc-it/": "4 papers · 3 syllabi",
         "/bba/": "4 papers",
-        "/bcom/": "6 papers · 1 syllabus",
+        "/bcom/": "7 papers · 1 syllabus",
         "/bcom-hons/": "",
         "/ba/": "18 papers · 5 syllabi",
-        "/bsc-botany/": "3 papers",
-        "/bsc-zoology/": "2 papers · 1 syllabus",
-        "/bsc-biotechnology/": "1 syllabus",
+        "/bsc-botany/": "4 papers",
+        "/bsc-zoology/": "4 papers · 1 syllabus",
+        "/bsc-biotechnology/": "1 paper · 1 syllabus",
         "/bsc-biochemistry/": "",
         "/bsc-chemistry/": "",
         "/bsc-mathematics/": "",
