@@ -1,4 +1,4 @@
-const CACHE_NAME = 'icsc-portal-v3';
+const CACHE_NAME = 'icsc-portal-v17';
 
 self.addEventListener('install', event => {
   self.skipWaiting();

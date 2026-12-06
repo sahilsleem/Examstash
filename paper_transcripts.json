@@ -1,0 +1,176 @@
+{
+  "bcom/semester-3/income-tax-law-and-practice-i-major": {
+    "meta": "Major · Sem 3 · 04 Credits · Max 45 · Min 16 · 2 Hrs · ICSC/REG-IIINEP/24/20226",
+    "sections": [
+      {
+        "name": "Section A (Short answer type — 4×4=16)",
+        "questions": [
+          "Q1. Define the following terms: (a) Tax evasion (b) Capital Receipts.",
+          "Q2. State the conditions for determining residential status of an individual.",
+          "Q3. Highlight four deductions provided under section 80C of the Income Tax Act 1961.",
+          "Q4. Compute Gross Annual Value from the following particulars: MRV Rs 50,000 p.a., FRV Rs 56,000 p.a., Standard Rent Rs 53,000 p.a., Actual Rent Rs 59,000 p.a."
+        ]
+      },
+      {
+        "name": "Section B (Medium answer type)",
+        "questions": [
+          "Q5. What is Tax planning? How it is different from Tax management? (8×1=8) OR Discuss the income tax provisions related to newly established units in Special Economic Zones u/s 10AA.",
+          "Q6. Discuss how residential status of Company and HUF is determined. (7×1=7) OR Mr A, has been coming to India since 2011-12 every year and has been staying here for about 5 months every year. What will be his residential status for the assessment year 2025-2026?",
+          "Q7. Hamid gets Rs. 2,50,000 per annum as basic salary. He receives Rs. 50,000 as house rent allowance (HRA). Rent paid by him is Rs. 40,000 per annum. Find out the amount of taxable HRA for the assessment year 2025-26, if he resides in Kolkata. (7×1=7) OR Discuss the provisions related to Gratuity under Income Tax Act 1961.",
+          "Q8. Discuss the deductions u/s 24 of IT Act 1961 allowed from the annual value in computing taxable income from house property. (7×1=7) OR Mr. B owns a residential house property in Delhi (PY 2024-25): Municipal Value Rs 3,60,000, Fair Rent Rs 3,90,000, Standard Rent Rs 3,50,000, Actual Rent Received Rs 32,000 per month, Municipal taxes paid by Owner Rs 30,000, Vacancy period 2 months, Interest on housing loan Rs 1,80,000. Compute income from house property for AY 2025-26."
+        ]
+      }
+    ]
+  },
+  "common-courses/semester-3/introductory-course-in-physics-mdc": {
+    "meta": "MDC · Sem 3 · 03 Credits · Max 34 · Min 12 · 1½ Hrs · ICSC/REG-IIINEP/23/2326",
+    "sections": [
+      {
+        "name": "Section A (Short answer type — 3×4=12)",
+        "questions": [
+          "Q1. What are the different conservation laws in physics? Briefly explain the law of conservation of mass-energy.",
+          "Q2. State and explain the triangle law of addition of vectors.",
+          "Q3. Distinguish between orbital and escape velocity."
+        ]
+      },
+      {
+        "name": "Section B (Medium answer type)",
+        "questions": [
+          "Q4. Discuss the work of different Physics Nobel laureates from India. (8×1=8) OR Explain in detail the method used for the determination of diameter of moon.",
+          "Q5. State and explain Newton's second law of motion. Discuss its mathematical relation with momentum (F = dp/dt). (7×1=7) OR Distinguish between C.G.S and S.I. system of units. Derive a relationship between S.I and C.G.S unit of work.",
+          "Q6. What are the different properties of gravitational force? State and explain Universal law of gravitation. Also, define the gravitational constant G. (7×1=7) OR What are longitudinal and transverse waves? Discuss in detail along with examples."
+        ]
+      }
+    ]
+  },
+  "common-courses/semester-3/english-language-aec-batch-2023-2024": {
+    "meta": "AEC · Sem 3 · Batch 2023 & 2024 · 02 Credits · Max 30 · Min 11 · 1 Hour · ICSC/REG-IIINEP/23/26226",
+    "sections": [
+      {
+        "name": "Section A (Short type — 2×5=10)",
+        "questions": [
+          "Q1. Mention any two reasons for the global spread of English language.",
+          "Q2. What impact does the Gandhian movement have on the caste system of Kanthapura village?"
+        ]
+      },
+      {
+        "name": "Section B (Medium type — 2×10=20)",
+        "questions": [
+          "Q3. How has globalization increased the relevance of the English language? OR How does the leech-gatherer inspire William Wordsworth as mentioned in the poem, \"Resolution and Independence\".",
+          "Q4. What is a Novel? Explain its main characteristics. OR Examine Moorthy as a representative of Gandhian values as presented in Raja Rao's Kanthapura."
+        ]
+      }
+    ]
+  },
+  "common-courses/semester-3/english-language-aec-batch-2023-2024-set-2": {
+    "meta": "AEC · Sem 3 · Batch 2023 & 2024 · 02 Credits · Max 30 · Min 11 · 1 Hour",
+    "sections": [
+      {
+        "name": "Section A (Short type — 2×5=10)",
+        "questions": [
+          "Q1. Write short note on British and Indian English.",
+          "Q2. Comment briefly on the significance of Skeffington Coffee Estate in Kanthapura."
+        ]
+      },
+      {
+        "name": "Section B (Medium type — 2×10=20)",
+        "questions": [
+          "Q3. (a) Discuss the relevance of English in the present-day globalized world. OR (b) Analyse the central theme of service to God in \"On His Blindness,\" with special reference to the role of patience in the poem.",
+          "Q4. (a) Examine the importance of characterisation and setting in novel genre. OR (b) Discuss the role of women, such as Rangamma and Ratna, in the nationalist struggle depicted in Kanthapura."
+        ]
+      }
+    ]
+  },
+  "bsc-zoology/semester-3/comparative-anatomy-of-vertebrates-minor-2024": {
+    "meta": "Minor · Sem 3 · 04 Credits · Max 45 · Min 16 · 2 Hrs · ICSC/REG-IIINEP/24/23226",
+    "sections": [
+      {
+        "name": "Section A (Short answer type — 4×4=16)",
+        "questions": [
+          "Q1. How appendicular skeleton is different from Axial skeleton?",
+          "Q2. Write a brief account of digestive glands in vertebrates.",
+          "Q3. Define portal circulation. Name portal systems in vertebrates.",
+          "Q4. Name the cranial nerves and their functions in fishes."
+        ]
+      },
+      {
+        "name": "Section B (Medium answer type)",
+        "questions": [
+          "Q5. Elucidate the epidermal derivatives in vertebrates. (8×1=8) OR Explain the Jaw suspension in fishes and Reptiles.",
+          "Q6. Describe the structure of a typical mammal tooth. Write down the dental formula of cow. (7×1=7) OR Explain the structure and functions of male gonadal ducts in mammals.",
+          "Q7. Vertebrate classes have different types of heart. Elucidate. OR Describe the accessory respiratory organs in fishes. (7×1=7)",
+          "Q8. With the help of a diagram, explain the anatomy of mammalian ear. OR Hypothalamus is a small part of brain with multiple functions. Comment. (7×1=7)"
+        ]
+      }
+    ]
+  },
+  "bsc-zoology/semester-3/comparative-anatomy-of-vertebrates-minor-2023": {
+    "meta": "Minor · LS23ZOLMN301 · Sem 3 · 04 Credits · Max 45 · Min 16 · 2 Hrs",
+    "sections": [
+      {
+        "name": "Section A (Short answer type — 4×4=16)",
+        "questions": [
+          "Q1. Name the different types of bones of appendicular skeleton in humans.",
+          "Q2. Name different types of salivary glands and their ducts in humans.",
+          "Q3. What are accessory respiratory organs? Give three examples of such organs.",
+          "Q4. Write a short on endocrine system of amphibians."
+        ]
+      },
+      {
+        "name": "Section B (Medium answer type)",
+        "questions": [
+          "Q5. What are integument derivatives? Describe the structure and types of feathers. (8×1=8) OR With the help of diagrams describe types of jaw suspension in vertebrates. What is the function of the jaw suspension?",
+          "Q6. Explain the evolution of kidney in vertebrates. (7×1=7) OR Discuss the structure and types of teeth in mammals.",
+          "Q7. Differentiate between open and closed circulatory systems and give the significance of closed circulatory system. (7×1=7) OR What is portal system? Describe hepatic portal system, renal portal system and hypophyseal portal system in vertebrates.",
+          "Q8. What are different types of nerves? Describe origin, distribution and role of cranial nerves in humans. (7×1=7) OR Describe the structural organisation of pituitary gland in vertebrates. What are various types of pituitary hormones?"
+        ]
+      }
+    ]
+  },
+  "bsc-biotechnology/semester-3/molecular-cell-biology-major": {
+    "meta": "Major · Sem 3 · 04 Credits · Max 45 · Min 16 · 2 Hrs",
+    "sections": [
+      {
+        "name": "Section A (Short answer type — 4×4=16)",
+        "questions": [
+          "Q1. What are symporters and antiporters? Give an example of each.",
+          "Q2. Briefly describe types of endocytosis. Is endocytosis active or passive transport?",
+          "Q3. Differentiate between prokaryotic and eukaryotic ribosomes.",
+          "Q4. What are tight junctions? List various functions of tight junctions."
+        ]
+      },
+      {
+        "name": "Section B (Medium answer type)",
+        "questions": [
+          "Q5. Discuss active transport and its types. Explain Na+/K+ ATPase pump. (8×1=8) OR Explain Fluid Mosaic model of membrane organization with labeled diagram.",
+          "Q6. Explain mechanism of transport by different types of vesicles. (7×1=7) OR Describe structure of golgi complex. Explain its role in protein sorting.",
+          "Q7. Describe structure and functions of microfilaments. (7×1=7) OR Explain structure of nucleus and organization of genetic material in nucleus.",
+          "Q8. Describe the composition, structure and functions of adherence junctions. (7×1=7) OR Explain different phases of cell cycle and its regulation."
+        ]
+      }
+    ]
+  },
+  "bsc-botany/semester-3/morphology-of-angiosperms-major-2023": {
+    "meta": "Major · LS23BOTMJ301 · Sem 3 · 04 Credits · Max 45 · Min 16 · 2 Hrs",
+    "sections": [
+      {
+        "name": "Section A (Short answer type — 4×4=16)",
+        "questions": [
+          "Q1. What is plant morphology and what is the importance of studying the morphology of flowering plants.",
+          "Q2. What is phyllotaxy? Briefly describe different types of phyllotaxy with suitable diagrams.",
+          "Q3. With the help of suitable diagrams, describe the arrangement of floral members in relation to their insertion on thalamus.",
+          "Q4. Differentiate between monocotyledonous and dicotyledonous seeds."
+        ]
+      },
+      {
+        "name": "Section B (Medium answer type)",
+        "questions": [
+          "Q5. Comment upon the classification of angiosperms on the basis of habit, habitat and life forms. (8×1=8) OR What do you mean by modification of stems? With the help of suitable examples, describe the underground modifications of stem. How can you differentiate an underground stem from a root?",
+          "Q6. What do you mean by venation? Explain various types of venations found in angiosperms with well-labelled diagrams. (7×1=7) OR With the help of a diagram, describe different parts of a leaf. Also add a note on the primary and secondary functions of leaves.",
+          "Q7. What is inflorescence? With the help of suitable diagrams, describe the various types of inflorescences found in angiosperms. (7×1=7) OR What is a flower? Describe the parts of typical angiospermic flower with the help of a diagram.",
+          "Q8. What are fruits? Describe various types of fruits and give examples of each. OR What is placentation? Describe various types of placentations found in flowering plants and represent them diagrammatically. (7×1=7)"
+        ]
+      }
+    ]
+  }
+}

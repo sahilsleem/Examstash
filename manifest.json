@@ -1,13 +1,13 @@
 {
   "name": "ExamStash — Past Papers & Syllabus",
   "short_name": "ExamStash",
-  "description": "Download free past question papers and syllabi for Islamia College of Science & Commerce (ICSC) Srinagar. BCA, B.Sc IT, BBA, B.Com, B.A, MBA & MCA.",
+  "description": "Download free past question papers and syllabi for Islamia College of Science & Commerce (ICSC) Srinagar.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#f7f3eb",
+  "theme_color": "#f3ede2",
   "icons": [
     {
       "src": "/assets/icons/icon.svg",

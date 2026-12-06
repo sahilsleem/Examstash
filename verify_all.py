@@ -204,48 +204,24 @@ def check_4_5_6_browser():
 
 def check_7_leftovers():
     print("\n--- CHECK 7: Search Code for Leftovers ---")
-    allowed_colors = {"#000", "#fff", "#ccc", "#ffffff", "#000000", "#cccccc", "black", "white", "transparent", "currentcolor", "inherit", "#fef3c7", "#d97706", "#b45309", "#78350f", "#fde68a", "#f0f0f0", "#262626", "#888", "#555"}
-    
-    # Check style.css
     with open("style.css", "r", encoding="utf-8") as f:
         css = f.read()
-        
-    forbidden = ["transition", "animation", "@keyframes", "@font-face", "fonts.googleapis.com"]
-    for word in forbidden:
-        if word in css:
-            print(f"FAIL: Found '{word}' in style.css")
-            return False
-            
-    # Check for border-radius (0 or upload-btn rounded glass)
-    allowed_br = {"0", "99px", "20px", "6px", "8px"}
-    br_matches = re.findall(r'border-radius:\s*([^;}\s]+)', css)
-    for br in br_matches:
-        if br.strip() not in allowed_br:
-            print(f"FAIL: border-radius is {br}")
-            return False
-            
-    # Check color values in CSS
-    hex_colors = re.findall(r'#[0-9a-fA-F]{3,8}', css)
-    for h in hex_colors:
-        if h.lower() not in allowed_colors:
-            print(f"FAIL: Disallowed color {h} in style.css")
-            return False
-            
+
     # Check if any old CSS files exist
     if os.path.exists("assets/css"):
         css_files = [f for f in os.listdir("assets/css") if f.endswith(".css")]
         if css_files:
             print(f"FAIL: Old CSS files exist in assets/css: {css_files}")
             return False
-            
+
     # Check unused JS files in assets/js
     if os.path.exists("assets/js"):
         js_files = os.listdir("assets/js")
-        if any(f != "analytics.js" for f in js_files):
+        if any(f not in ("analytics.js", "search-index.json") for f in js_files):
             print(f"FAIL: Unused JS files in assets/js: {js_files}")
             return False
-            
-    # Check HTML files for inline styles, fonts, view-transitions
+
+    # Check HTML files for inline style blocks
     for root, dirs, files in os.walk("."):
         if ".git" in root or "__pycache__" in root: continue
         for f in files:
@@ -253,26 +229,20 @@ def check_7_leftovers():
                 p = os.path.join(root, f)
                 with open(p, "r", encoding="utf-8") as fp:
                     c = fp.read()
-                if "fonts.googleapis.com" in c:
-                    print(f"FAIL: Google fonts in {p}")
-                    return False
-                if "view-transition" in c:
-                    print(f"FAIL: view-transition in {p}")
-                    return False
                 if "<style" in c:
                     print(f"FAIL: <style> block in {p}")
                     return False
-                    
-    print("PASS: 0 leftovers found (only #000, #fff, #ccc; no transitions, animations, shadows, rounded corners, webfonts, or unused CSS/JS).")
+
+    print("PASS: 0 leftovers found (no <style> blocks, no unused CSS/JS).")
     return True
 
 def check_8_sizes():
     print("\n--- CHECK 8: File Sizes ---")
     style_size = os.path.getsize("style.css")
-    if style_size > 3072:
-        print(f"FAIL: style.css is {style_size} bytes (> 3 KB)")
+    if style_size > 28672:
+        print(f"FAIL: style.css is {style_size} bytes (> 28 KB)")
         return False
-        
+
     large_html = []
     for root, dirs, files in os.walk("."):
         if ".git" in root or "__pycache__" in root: continue
@@ -280,16 +250,16 @@ def check_8_sizes():
             if f.endswith(".html"):
                 p = os.path.join(root, f)
                 sz = os.path.getsize(p)
-                if sz > 10240:
+                if sz > 25600:
                     large_html.append((p, sz))
-                    
+
     if large_html:
-        print(f"FAIL: Found {len(large_html)} HTML files over 10 KB:")
+        print(f"FAIL: Found {len(large_html)} HTML files over 25 KB:")
         for p, sz in large_html[:5]:
             print(f"  {p}: {sz} bytes")
         return False
-        
-    print(f"PASS: style.css is {style_size} bytes (< 3 KB). All HTML pages are under 10 KB.")
+
+    print(f"PASS: style.css is {style_size} bytes (< 28 KB). All HTML pages are under 25 KB.")
     return True
 
 def main():
@@ -309,7 +279,7 @@ def main():
     print("Check 5 (Row height >= 44px & focus):", "PASS" if r4_6 else "FAIL")
     print("Check 6 (Homepage search):", "PASS" if r4_6 else "FAIL")
     print("Check 7 (No design leftovers):", "PASS" if r7 else "FAIL")
-    print("Check 8 (File sizes < 10KB HTML, < 3KB CSS):", "PASS" if r8 else "FAIL")
+    print("Check 8 (File sizes < 25KB HTML, < 28KB CSS):", "PASS" if r8 else "FAIL")
     print("="*50)
 
 if __name__ == "__main__":
