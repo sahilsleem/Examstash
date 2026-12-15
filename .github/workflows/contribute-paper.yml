@@ -23,6 +23,10 @@ on:
       link:
         description: 'Google Drive URL or File ID'
         required: true
+      contributor:
+        description: 'Contributor Name (optional, listed on Contributors page)'
+        required: false
+        default: ''
 
 jobs:
   add-paper:
@@ -46,12 +50,15 @@ jobs:
           pip install beautifulsoup4
 
       - name: Add Submitted Paper
+        env:
+          COURSE: ${{ github.event.client_payload.course || github.event.inputs.course }}
+          SEMESTER: ${{ github.event.client_payload.semester || github.event.inputs.semester }}
+          SUBJECT: ${{ github.event.client_payload.subject || github.event.inputs.subject }}
+          TYPE: ${{ github.event.client_payload.type || github.event.inputs.type }}
+          LINK: ${{ github.event.client_payload.link || github.event.inputs.link }}
+          CONTRIBUTOR: ${{ github.event.client_payload.contributor || github.event.inputs.contributor }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python add_paper.py --course "${{ github.event.inputs.course }}" --semester "${{ github.event.inputs.semester }}" --subject "${{ github.event.inputs.subject }}" --type "${{ github.event.inputs.type }}" --link "${{ github.event.inputs.link }}"
-          else
-            python add_paper.py --course "${{ github.event.client_payload.course }}" --semester "${{ github.event.client_payload.semester }}" --subject "${{ github.event.client_payload.subject }}" --type "${{ github.event.client_payload.type }}" --link "${{ github.event.client_payload.link }}"
-          fi
+          python add_paper.py --course "$COURSE" --semester "$SEMESTER" --subject "$SUBJECT" --type "$TYPE" --link "$LINK" --contributor "$CONTRIBUTOR"
 
       - name: Validate Integrity & Links
         run: |

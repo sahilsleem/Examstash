@@ -9,6 +9,7 @@ Usage:
 import os
 import re
 import sys
+import json
 import argparse
 import generate_all_pages
 import generate_sitemap
@@ -56,7 +57,35 @@ def normalize_drive_link(link_or_id):
         return f"https://drive.google.com/file/d/{drive_id}/view?usp=sharing"
     return link_or_id
 
-def add_paper(course, semester, subject, resource_type, link):
+def record_contributor(name, data_path="site_data.json"):
+    """Record a non-empty contributor name in site_data.json (case-insensitive dedup)."""
+    clean = " ".join(str(name or "").split()).strip()[:80]
+    if not clean or clean.lower() in {"anonymous", "anon", "none", "n/a", "na", "-"}:
+        return False
+
+    site_data = {"contributors": []}
+    if os.path.exists(data_path):
+        with open(data_path, "r", encoding="utf-8") as f:
+            loaded = json.load(f)
+            if isinstance(loaded, dict):
+                site_data.update(loaded)
+
+    existing = site_data.get("contributors")
+    if not isinstance(existing, list):
+        existing = []
+
+    if any(str(item).strip().lower() == clean.lower() for item in existing):
+        return False
+
+    existing.append(clean)
+    site_data["contributors"] = existing
+    with open(data_path, "w", encoding="utf-8") as f:
+        json.dump(site_data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    print(f"Recorded contributor: {clean}")
+    return True
+
+def add_paper(course, semester, subject, resource_type, link, contributor=""):
     course = course.lower().strip()
     # Normalize course slug if full name was given
     for prog in generate_all_pages.PROGRAMMES:
@@ -136,6 +165,8 @@ def add_paper(course, semester, subject, resource_type, link):
 
     print(f"Created paper entry: {target_dir}")
 
+    record_contributor(contributor)
+
     # Regenerate all pages (updates semester table, programme counts, homepage, mirrors)
     print("Regenerating all pages...")
     generate_all_pages.main()
@@ -154,9 +185,10 @@ def main():
     parser.add_argument("--subject", required=True, help="Subject name and exam year")
     parser.add_argument("--type", default="paper", help="paper or syllabus")
     parser.add_argument("--link", required=True, help="Google Drive link or file ID")
+    parser.add_argument("--contributor", default="", help="Optional contributor name to list on Contributors page")
 
     args = parser.parse_args()
-    add_paper(args.course, args.semester, args.subject, args.type, args.link)
+    add_paper(args.course, args.semester, args.subject, args.type, args.link, args.contributor)
 
 if __name__ == "__main__":
     main()

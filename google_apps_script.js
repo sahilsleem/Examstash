@@ -87,6 +87,7 @@ function onFormSubmit(e) {
     let semester = "semester-1";
     let resourceType = "paper";
     let subject = "Past Paper";
+    let contributor = "";
     let driveLink = "";
 
     for (let i = 0; i < itemResponses.length; i++) {
@@ -95,15 +96,24 @@ function onFormSubmit(e) {
       const val = item.getResponse();
 
       if (title.indexOf("course") !== -1 || title.indexOf("programme") !== -1 || title.indexOf("stream") !== -1) {
-        const key = String(val).toLowerCase().trim();
+        const key = String(val || "").toLowerCase().trim();
         course = COURSE_MAP[key] || slugify(key);
       } else if (title.indexOf("semester") !== -1 || title.indexOf("sem") !== -1) {
-        const m = String(val).match(/[1-6]/);
+        const m = String(val || "").match(/[1-6]/);
         semester = m ? "semester-" + m[0] : "semester-1";
       } else if (title.indexOf("resource") !== -1 || title.indexOf("type") !== -1) {
-        resourceType = String(val).toLowerCase().indexOf("syllabus") !== -1 ? "syllabus" : "paper";
-      } else if (title.indexOf("subject") !== -1 || title.indexOf("name") !== -1 || title.indexOf("year") !== -1) {
-        subject = String(val).trim();
+        resourceType = String(val || "").toLowerCase().indexOf("syllabus") !== -1 ? "syllabus" : "paper";
+      } else if (
+        title.indexOf("contributor") !== -1 ||
+        title.indexOf("your name") !== -1 ||
+        title.indexOf("student name") !== -1 ||
+        title.indexOf("submitted by") !== -1 ||
+        title.indexOf("credit") !== -1 ||
+        (title.indexOf("name") !== -1 && title.indexOf("subject") === -1 && title.indexOf("paper") === -1 && title.indexOf("course") === -1 && title.indexOf("title") === -1)
+      ) {
+        contributor = val ? String(val).trim() : "";
+      } else if (title.indexOf("subject") !== -1 || title.indexOf("title") !== -1 || title.indexOf("year") !== -1) {
+        if (val) subject = String(val).trim();
       } else if (title.indexOf("upload") !== -1 || title.indexOf("file") !== -1 || title.indexOf("paper") !== -1 || title.indexOf("pdf") !== -1) {
         // In Google Forms, file upload returns an array of Google Drive file IDs
         if (Array.isArray(val) && val.length > 0) {
@@ -126,7 +136,7 @@ function onFormSubmit(e) {
       return;
     }
 
-    Logger.log("Triggering ExamStash deployment for: " + course + " | " + semester + " | " + subject);
+    Logger.log("Triggering ExamStash deployment for: " + course + " | " + semester + " | " + subject + (contributor ? " | by " + contributor : ""));
 
     // Call GitHub repository_dispatch API
     const url = "https://api.github.com/repos/" + GITHUB_REPO_OWNER + "/" + GITHUB_REPO_NAME + "/dispatches";
@@ -137,7 +147,8 @@ function onFormSubmit(e) {
         semester: semester,
         subject: subject,
         type: resourceType,
-        link: driveLink
+        link: driveLink,
+        contributor: contributor
       }
     };
 
@@ -158,7 +169,7 @@ function onFormSubmit(e) {
     Logger.log("GitHub Response Content: " + response.getContentText());
 
     // Send Telegram alert to your phone
-    sendTelegramAlert(course, semester, subject, resourceType, driveLink);
+    sendTelegramAlert(course, semester, subject, resourceType, driveLink, contributor);
 
   } catch (err) {
     Logger.log("Error during onFormSubmit: " + err);
@@ -188,7 +199,8 @@ function testTrigger() {
       semester: "semester-1",
       subject: "Test Connection",
       type: "paper",
-      link: "https://drive.google.com/file/d/1poLHK7rC1-oPeNGhmk---6BYMWntdeyA/view?usp=sharing"
+      link: "https://drive.google.com/file/d/1poLHK7rC1-oPeNGhmk---6BYMWntdeyA/view?usp=sharing",
+      contributor: ""
     }
   };
 
@@ -219,18 +231,20 @@ function testTrigger() {
 /**
  * Sends an instant notification to your Telegram whenever a paper is submitted.
  */
-function sendTelegramAlert(course, semester, subject, resourceType, driveLink) {
+function sendTelegramAlert(course, semester, subject, resourceType, driveLink, contributor) {
   if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN.indexOf("PASTE_") === 0 || !TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID.indexOf("PASTE_") === 0) {
     Logger.log("Telegram notification skipped: Bot token or Chat ID not configured.");
     return;
   }
 
   try {
+    const contribLine = contributor ? "🙋 *Contributor:* " + contributor + "\n" : "";
     const text = "📄 *New Paper Contributed to ExamStash!*\n\n" +
                  "📚 *Programme:* " + course.toUpperCase() + "\n" +
                  "🎓 *Semester:* " + semester.replace("-", " ").toUpperCase() + "\n" +
                  "📖 *Subject:* " + subject + "\n" +
                  "📑 *Type:* " + resourceType.toUpperCase() + "\n" +
+                 contribLine +
                  "🔗 [View Uploaded File on Google Drive](" + driveLink + ")\n\n" +
                  "🚀 *Status:* GitHub Action triggered — site is updating live!";
 
