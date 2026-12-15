@@ -205,8 +205,7 @@
         return;
       }
       if (e.key === 'Escape') {
-        if (upiOverlay && !upiOverlay.hidden) closeUpi();
-        else if (spotOverlay && !spotOverlay.hidden) closeSpotlight();
+        if (spotOverlay && !spotOverlay.hidden) closeSpotlight();
         else if (paperView && paperView.classList.contains('viewer-fs')) setFullscreen(false);
         return;
       }
@@ -232,7 +231,7 @@
     // UPI Support QR Modal
     const UPI_PA = 'sahilsleem@ybl';
     const UPI_PN = 'ExamStash';
-    let upiOverlay = null, upiAmount = '50', upiCustomMode = false;
+    let upiAmount = '50', upiCustomMode = false;
 
     const QR_EXP = new Uint8Array(512), QR_LOG = new Uint8Array(256);
     for (let i = 0, x = 1; i < 255; i++) {
@@ -362,42 +361,13 @@
         : `upi://pay?pa=${UPI_PA}&pn=${UPI_PN}&cu=INR`;
     }
 
-    function ensureUpiDOM() {
-      if (upiOverlay) return;
-      upiOverlay = document.createElement('div');
-      upiOverlay.className = 'spot-overlay upi-overlay';
-      upiOverlay.hidden = true;
-      upiOverlay.innerHTML = `
-        <div class="spot-box upi-box" role="dialog" aria-modal="true" aria-label="Keep ExamStash active via UPI">
-          <div class="spot-head">
-            <span class="upi-title">Keep ExamStash active</span>
-            <button type="button" class="spot-close" id="upi-close-btn">Close</button>
-          </div>
-          <div class="upi-body">
-            <div class="upi-amts">
-              <button type="button" class="upi-chip" data-amt="10">₹10</button>
-              <button type="button" class="upi-chip active" data-amt="50">₹50</button>
-              <button type="button" class="upi-chip" data-amt="100">₹100</button>
-              <button type="button" class="upi-chip" data-amt="">Custom</button>
-            </div>
-            <input id="upi-custom-in" class="upi-custom" type="number" inputmode="numeric" min="1" max="100000" placeholder="Enter any ₹ amount (optional)" hidden>
-            <div class="upi-qr" id="upi-qr-box"></div>
-            <p class="upi-cap" id="upi-cap-txt"></p>
-            <div class="upi-id-row">
-              <span class="upi-id">${UPI_PA}</span>
-              <button type="button" class="spot-close" id="upi-copy-btn">Copy ID</button>
-            </div>
-            <a class="btn-pill upi-open-btn" id="upi-app-lnk" href="#">Open UPI App</a>
-            <p class="upi-note">Scan QR or copy UPI ID into GPay, PhonePe, Paytm, or BHIM.</p>
-          </div>
-        </div>`;
-      document.body.appendChild(upiOverlay);
-
-      const customIn = upiOverlay.querySelector('#upi-custom-in');
-      const qrBox = upiOverlay.querySelector('#upi-qr-box');
-      const capTxt = upiOverlay.querySelector('#upi-cap-txt');
-      const appLnk = upiOverlay.querySelector('#upi-app-lnk');
-      const copyBtn = upiOverlay.querySelector('#upi-copy-btn');
+    const upiPage = document.getElementById('upi-page');
+    if (upiPage) {
+      const customIn = upiPage.querySelector('#upi-custom-in');
+      const qrBox = upiPage.querySelector('#upi-qr-box');
+      const capTxt = upiPage.querySelector('#upi-cap-txt');
+      const appLnk = upiPage.querySelector('#upi-app-lnk');
+      const copyBtn = upiPage.querySelector('#upi-copy-btn');
 
       function refreshUpi() {
         const val = upiCustomMode ? customIn.value : upiAmount;
@@ -409,9 +379,9 @@
         capTxt.textContent = num > 0 ? `₹${num} toward domain & hosting` : 'Any amount toward domain & hosting';
       }
 
-      upiOverlay.querySelectorAll('.upi-chip').forEach(btn => {
+      upiPage.querySelectorAll('.upi-chip').forEach(btn => {
         btn.addEventListener('click', () => {
-          upiOverlay.querySelectorAll('.upi-chip').forEach(b => b.classList.remove('active'));
+          upiPage.querySelectorAll('.upi-chip').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           const a = btn.getAttribute('data-amt');
           upiCustomMode = a === '';
@@ -433,28 +403,8 @@
         trackEvent('copy_upi_id');
       });
 
-      upiOverlay.querySelector('#upi-close-btn').addEventListener('click', closeUpi);
-      upiOverlay.addEventListener('click', e => { if (e.target === upiOverlay) closeUpi(); });
       refreshUpi();
     }
-
-    function openUpi() {
-      ensureUpiDOM();
-      upiOverlay.hidden = false;
-      trackEvent('open_upi_modal');
-    }
-
-    function closeUpi() {
-      if (upiOverlay) upiOverlay.hidden = true;
-    }
-
-    document.querySelectorAll('[data-open-upi]').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.preventDefault();
-        closeMenu();
-        openUpi();
-      });
-    });
 
     // Liquid Glass Hamburger Menu
     const menuToggle = document.getElementById('menu-toggle');

@@ -150,6 +150,8 @@ SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>'
 MENU_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>'
 INFO_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+USERS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
+GRAD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
 CHEVRON_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
 CHEVRON_RIGHT = '<svg class="b-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>'
 
@@ -170,7 +172,8 @@ HEADER_HTML = f"""<div class="hdr-wrap">
 </header>
 <nav id="glass-menu" class="glass-menu" aria-label="Site menu" hidden>
   <a class="gm-item" href="/contribute/">{UPLOAD_ICON}Upload paper</a>
-  <button class="gm-item" type="button" data-open-upi>{ACTIVE_ICON}Pay via UPI</button>
+  <a class="gm-item" href="/support/">{ACTIVE_ICON}Keep site active</a>
+  <a class="gm-item" href="/contributors/">{USERS_ICON}Contributors</a>
   <a class="gm-item" href="/about/">{INFO_ICON}About</a>
   <div class="gm-div"></div>
   <div class="soc gm-soc" aria-label="Social media accounts">
@@ -195,6 +198,7 @@ def build_footer(share_msg=None, share_url=None, is_home=False):
 <div class="info-links">
   <a href="/about/">About</a><span class="foot-dot" aria-hidden="true">·</span>
   <a href="/contact/">Contact</a><span class="foot-dot" aria-hidden="true">·</span>
+  <a href="/contributors/">Contributors</a><span class="foot-dot" aria-hidden="true">·</span>
   <a href="/privacy/">Privacy</a><span class="foot-dot" aria-hidden="true">·</span>
   <a href="/terms/">Terms</a><span class="foot-dot" aria-hidden="true">·</span>
   <a href="/dmca/">DMCA</a>
@@ -245,8 +249,8 @@ def build_head(title, description, canonical_url, og_title=None, og_desc=None, e
 <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
 <link rel="apple-touch-icon" href="/assets/icons/icon.svg">
 {FONT_LINKS}
-<link rel="stylesheet" href="/style.css?v=35">
-<script defer src="/assets/js/analytics.js?v=35"></script>
+<link rel="stylesheet" href="/style.css?v=42">
+<script defer src="/assets/js/analytics.js?v=42"></script>
 </head>"""
 
 def build_transcript_html(tr_data):
@@ -366,24 +370,24 @@ def main():
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "ExamStash \u2014 Islamia College Past Papers & Syllabus",
+  "name": "ExamStash · Islamia College Past Papers & Syllabus",
   "url": "https://examstash.online/"
 }
 </script>
 """
     home_head = build_head(
-        title="Islamia College of Science and Commerce — Past Papers & Syllabus",
+        title="Islamia College of Science and Commerce · Past Papers & Syllabus",
         description="Download free previous year question papers and syllabus for Islamia College of Science and Commerce (ICSC) Srinagar. BCA, B.Sc. IT, BBA, B.Com, B.A. and B.Sc. streams.",
         canonical_url="https://examstash.online/",
         extra_meta=home_extra
     )
 
     total_docs = grand_papers + grand_syllabi
-    home_wa = urllib.parse.quote("📚 ExamStash — Free past papers & syllabus archive for Islamia College, Srinagar:\nhttps://examstash.online/")
+    home_wa = urllib.parse.quote("📚 ExamStash · Free past papers & syllabus archive for Islamia College, Srinagar:\nhttps://examstash.online/")
 
     hero_sec = f"""<section class="hero" aria-label="ExamStash">
 <div class="fl-eyebrow">ISLAMIA COLLEGE, SRINAGAR</div>
-<h1 class="hero-h"><span>Find your papers before</span><br><span class="h-line2">the exam <em id="hero-word" class="tilt-word">finds you, twin</em></span></h1>
+<h1 class="hero-h"><span>Past question papers</span><br><span class="h-line2">and <em id="hero-word" class="tilt-word">syllabus.</em></span></h1>
 <button class="hero-search" type="button" data-open-search>{SEARCH_ICON}<span>Search subject, batch, or semester</span></button>
 </section>"""
 
@@ -432,16 +436,22 @@ def main():
 </div>
 </section>"""
 
-    upload_sec = f"""<section class="pricebox reveal" aria-label="Upload Papers">
-<h2 class="pb-title">Upload past papers</h2>
-<p class="pb-p">Have a recent question paper or syllabus photo? Share a quick scan to help other ICSC batches prepare.</p>
-<a class="btn-pill" href="/contribute/">{UPLOAD_ICON}Upload a paper</a>
-</section>"""
-
-    support_sec = f"""<section id="support" class="pricebox reveal" aria-label="Hosting Fund">
-<h2 class="pb-title">Keep the site active</h2>
-<p class="pb-p">Domain and hosting cost money, so pay if you can to keep the site active.</p>
-<button class="btn-pill" type="button" data-open-upi>{ACTIVE_ICON}Pay via UPI</button>
+    hub_sec = f"""<section id="support" class="reveal" aria-label="Contribute and explore">
+<div class="sec-head"><h2>Contribute &amp; <em>explore</em></h2></div>
+<div class="hub-group">
+  <a class="hub-row" href="/contribute/">
+    <span class="b-l"><span class="st-ic" aria-hidden="true">{UPLOAD_ICON}</span><span class="b-meta"><span class="b-name">Upload past papers</span><i class="b-sub">Share a quick scan or PDF</i></span></span>
+    {CHEVRON_RIGHT}
+  </a>
+  <a class="hub-row" href="/support/">
+    <span class="b-l"><span class="st-ic" aria-hidden="true">{ACTIVE_ICON}</span><span class="b-meta"><span class="b-name">Keep the site active</span><i class="b-sub">Paid through Sep 2027 · Support via UPI</i></span></span>
+    {CHEVRON_RIGHT}
+  </a>
+  <a class="hub-row" href="https://studentkit.in" target="_blank" rel="noopener">
+    <span class="b-l"><span class="st-ic" aria-hidden="true">{GRAD_ICON}</span><span class="b-meta"><span class="b-name">Student Kit</span><i class="b-sub">Study tools built for college students</i></span></span>
+    {CHEVRON_RIGHT}
+  </a>
+</div>
 </section>"""
 
     home_body = f"""<body class="is-home">
@@ -451,10 +461,7 @@ def main():
 {common_sec}
 {browse_sec}
 {empty_sec}
-<div class="action-grid">
-{upload_sec}
-{support_sec}
-</div>
+{hub_sec}
 {HOME_FOOTER_HTML}
 </main>
 </body>
@@ -470,7 +477,7 @@ def main():
         cat = prog["cat"]
         prog_path = os.path.join(slug, "index.html")
 
-        prog_title = f"{short_name} Past Papers & Syllabus — Islamia College"
+        prog_title = f"{short_name} Past Papers & Syllabus · Islamia College"
         prog_desc = f"Download free previous year question papers and syllabi for {short_name} at Islamia College of Science & Commerce, Srinagar."
         canonical_url = f"https://examstash.online/{slug}/"
 
@@ -478,7 +485,7 @@ def main():
             with open(prog_path, "r", encoding="utf-8") as f:
                 soup = BeautifulSoup(f.read(), "html.parser")
             if soup.title:
-                prog_title = soup.title.string.strip()
+                prog_title = soup.title.string.strip().replace("—", "·")
             md = soup.find("meta", attrs={"name": "description"})
             if md and "content" in md.attrs:
                 prog_desc = md["content"].strip()
@@ -497,7 +504,7 @@ def main():
             sem_num = sem.replace("semester-", "")
             num_badge = f"0{sem_num}" if len(sem_num) == 1 else sem_num
             sem_cards.append(f"""<a class="r b-card" href="/{slug}/{sem}/">
-  <span class="b-l"><span class="st-ic" aria-hidden="true" style="font:600 13px/1 var(--dp)">{num_badge}</span><span class="b-meta"><span class="b-name">Semester {sem_num}</span><i class="b-sub">{c_str or "—"}</i></span></span>
+  <span class="b-l"><span class="st-ic" aria-hidden="true" style="font:600 13px/1 var(--dp)">{num_badge}</span><span class="b-meta"><span class="b-name">Semester {sem_num}</span><i class="b-sub">{c_str or "No papers yet"}</i></span></span>
   {CHEVRON_RIGHT}
 </a>""")
 
@@ -541,7 +548,7 @@ def main():
             sem_display = f"Semester {sem_num}"
             sem_index_path = os.path.join(sem_dir, "index.html")
 
-            sem_title = f"{short_name} {sem_display} Past Papers & Syllabus — Islamia College"
+            sem_title = f"{short_name} {sem_display} Past Papers & Syllabus · Islamia College"
             sem_desc = f"Download previous year question papers and syllabi for {short_name} {sem_display} at Islamia College of Science & Commerce, Srinagar."
             canonical_url = f"https://examstash.online/{slug}/{sem}/"
 
@@ -675,7 +682,7 @@ def main():
 </div>
 {transcript_html}"""
 
-                wa_msg = f"{sub['title']} ({short_name} {sem_display}) — ExamStash:\n{sub_canonical}"
+                wa_msg = f"{sub['title']} ({short_name} {sem_display}) · ExamStash:\n{sub_canonical}"
                 sub_footer = build_footer(wa_msg, sub_canonical)
 
                 sub_head = build_head(
@@ -730,32 +737,32 @@ def main():
 
     write_info_page(
         "about/index.html",
-        "About ExamStash — Independent Academic Resource",
+        "About ExamStash · Independent Academic Resource",
         "ExamStash has free past papers and syllabus for students of Islamia College of Science & Commerce, Srinagar.",
         "https://examstash.online/about/",
         "About", "About",
         '<p class="hero-lead" style="margin-top:0;max-width:none">ExamStash is a free student archive for Islamia College of Science &amp; Commerce, Srinagar.</p>'
-        '<p class="pb-p" style="margin-top:10px;max-width:none"><b>Note:</b> Everything available is already listed on the site—please don\'t message personally for papers. Missing one? <a href="/contribute/" style="text-decoration:underline;color:var(--at)">Upload it here</a>.</p>'
+        '<p class="pb-p" style="margin-top:10px;max-width:none"><b>Note:</b> Everything available is already listed on the site, so please don\'t message personally for papers. Missing one? <a href="/contribute/" style="text-decoration:underline;color:var(--at)">Upload it here</a>.</p>'
     )
     write_info_page(
         "contact/index.html",
-        "Contact — ExamStash",
+        "Contact · ExamStash",
         "Contact ExamStash for inquiries, paper submissions, or feedback.",
         "https://examstash.online/contact/",
         "Contact", "Contact",
         '<p class="hero-lead" style="margin-top:0;max-width:none">Email <a href="mailto:examstash1@gmail.com" style="text-decoration:underline;color:var(--at)">examstash1@gmail.com</a> for feedback or corrections.</p>'
-        '<p class="pb-p" style="margin-top:10px;max-width:none">Please don\'t message requesting papers—all available materials are already listed on the site. To submit a missing paper, visit <a href="/contribute/" style="text-decoration:underline;color:var(--at)">Upload Paper</a>.</p>'
+        '<p class="pb-p" style="margin-top:10px;max-width:none">Please don\'t message requesting papers, as all available materials are already listed on the site. To submit a missing paper, visit <a href="/contribute/" style="text-decoration:underline;color:var(--at)">Upload Paper</a>.</p>'
     )
     write_info_page(
         "privacy/index.html",
-        "Privacy Policy — ExamStash",
+        "Privacy Policy · ExamStash",
         "Privacy policy and data disclosures for ExamStash.",
         "https://examstash.online/privacy/",
         "Privacy", "Privacy Policy",
         '<p class="pb-p" style="max-width:none">ExamStash does not collect personal data or require accounts. Google AdSense and Google Analytics may use cookies to serve ads and analyze anonymous traffic.</p>'
     )
     terms_head = build_head(
-        title="Terms &amp; Disclaimer — ExamStash",
+        title="Terms &amp; Disclaimer · ExamStash",
         description="Terms of service and non-affiliation disclaimer for ExamStash.",
         canonical_url="https://examstash.online/terms/",
         extra_meta='<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1741354477413638"></script>\n'
@@ -775,16 +782,65 @@ def main():
 
     write_info_page(
         "dmca/index.html",
-        "DMCA — ExamStash",
+        "DMCA · ExamStash",
         "DMCA and copyright policy for ExamStash.",
         "https://examstash.online/dmca/",
         "DMCA", "DMCA",
         '<p class="pb-p" style="max-width:none">If you believe content infringes your copyright, email <a href="mailto:examstash1@gmail.com" style="text-decoration:underline;color:var(--at)">examstash1@gmail.com</a> or message on <a href="https://t.me/sahilsleem" style="text-decoration:underline;color:var(--at)">Telegram</a> for prompt removal.</p>'
     )
 
+    site_data = {"contributors": []}
+    if os.path.exists("site_data.json"):
+        with open("site_data.json", "r", encoding="utf-8") as sdf:
+            site_data.update(json.load(sdf))
+    contrib_names = list(site_data.get("contributors", []))
+    if contrib_names:
+        c_list_html = '<div class="contrib-tags">' + "".join(f'<span class="cname">{html.escape(str(n))}</span>' for n in contrib_names) + '</div>'
+    else:
+        c_list_html = '<p class="pb-p" style="margin-top:12px;color:var(--mu)">No names added yet. Include your name in the form when uploading a paper.</p>'
+
+    write_info_page(
+        "contributors/index.html",
+        "Contributors · ExamStash",
+        "Students who contribute past question papers and syllabi to ExamStash for Islamia College, Srinagar.",
+        "https://examstash.online/contributors/",
+        "Contributors", "Contributors",
+        '<p class="pb-p" style="margin-top:0">Thank you to the students who keep this archive growing by sharing question papers and syllabi for upcoming batches.</p>'
+        + c_list_html
+        + '<div style="margin-top:18px"><a class="btn-pill" href="/contribute/">' + UPLOAD_ICON + 'Upload &amp; add your name</a></div>'
+    )
+
+    support_html = """<div id="upi-page" class="upi-body">
+  <p class="upi-lead">ExamStash stays open with no logins or paywalls. Domain and hosting are paid through September 2027. If the site helped you prepare, any contribution goes directly toward keeping the archive active for upcoming batches.</p>
+  <div class="upi-amts">
+    <button type="button" class="upi-chip" data-amt="10">₹10</button>
+    <button type="button" class="upi-chip active" data-amt="50">₹50</button>
+    <button type="button" class="upi-chip" data-amt="100">₹100</button>
+    <button type="button" class="upi-chip" data-amt="">Custom</button>
+  </div>
+  <input id="upi-custom-in" class="upi-custom" type="number" inputmode="numeric" min="1" max="100000" placeholder="Enter any ₹ amount (optional)" hidden>
+  <div class="upi-qr" id="upi-qr-box"></div>
+  <p class="upi-cap" id="upi-cap-txt">₹50 toward domain &amp; hosting</p>
+  <div class="upi-id-row">
+    <span class="upi-id">sahilsleem@ybl</span>
+    <button type="button" class="spot-close" id="upi-copy-btn">Copy ID</button>
+  </div>
+  <a class="btn-pill upi-open-btn" id="upi-app-lnk" href="upi://pay?pa=sahilsleem@ybl&amp;pn=ExamStash&amp;am=50&amp;cu=INR">Open UPI App</a>
+  <p class="upi-note">Scan the QR code or copy the UPI ID into GPay, PhonePe, Paytm, or BHIM.</p>
+</div>"""
+
+    write_info_page(
+        "support/index.html",
+        "Keep the Site Active · ExamStash",
+        "Support domain and hosting for ExamStash via UPI to keep free past papers and syllabus online.",
+        "https://examstash.online/support/",
+        "Keep site active", "Keep the site active",
+        support_html
+    )
+
     os.makedirs("contribute", exist_ok=True)
     contribute_head = build_head(
-        title="Contribute Past Papers & Syllabi — ExamStash",
+        title="Contribute Past Papers & Syllabi · ExamStash",
         description="Contribute previous year question papers and syllabi to ExamStash for Islamia College of Science and Commerce.",
         canonical_url="https://examstash.online/contribute/",
         extra_meta='<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1741354477413638"></script>\n'
@@ -799,7 +855,7 @@ def main():
 <section class="ff-card">
   <div>
     <h2 class="pb-title">Upload a <em>question paper</em></h2>
-    <p class="pb-p" style="margin-top:8px">Submitted PDFs or photos are reviewed and added directly to ExamStash for students at ICSC.</p>
+    <p class="pb-p" style="margin-top:8px">Submitted PDFs or photos are reviewed and added directly to ExamStash for students at ICSC. Add your name in the form if you'd like to be listed in Contributors.</p>
   </div>
   <div class="acts">
     <a class="btn-pill" href="{CONTRIBUTE_FORM_URL}" target="_blank" rel="noopener">{UPLOAD_ICON}Upload via Google Form</a>
@@ -818,15 +874,15 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Page Not Found — ExamStash</title>
+<title>Page Not Found · ExamStash</title>
 <meta name="description" content="Page not found on ExamStash.">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#f3ede2">
 <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
 <link rel="apple-touch-icon" href="/assets/icons/icon.svg">
 {FONT_LINKS}
-<link rel="stylesheet" href="/style.css?v=35">
-<script defer src="/assets/js/analytics.js?v=35"></script>
+<link rel="stylesheet" href="/style.css?v=42">
+<script defer src="/assets/js/analytics.js?v=42"></script>
 </head>"""
     notfound_body = f"""<body>
 {HEADER_HTML}
@@ -860,8 +916,16 @@ def main():
     with open(os.path.join(ic_contrib_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(contribute_head + "\n" + contribute_body)
 
+    ic_contributors_dir = os.path.join("islamia-college", "contributors")
+    os.makedirs(ic_contributors_dir, exist_ok=True)
+    shutil.copy2(os.path.join("contributors", "index.html"), os.path.join(ic_contributors_dir, "index.html"))
+
+    ic_support_dir = os.path.join("islamia-college", "support")
+    os.makedirs(ic_support_dir, exist_ok=True)
+    shutil.copy2(os.path.join("support", "index.html"), os.path.join(ic_support_dir, "index.html"))
+
     ic_index_head = build_head(
-        title="Islamia College of Science and Commerce — Past Papers & Syllabus",
+        title="Islamia College of Science and Commerce · Past Papers & Syllabus",
         description="Download free previous year question papers and syllabus for Islamia College of Science and Commerce (ICSC) Srinagar.",
         canonical_url="https://examstash.online/islamia-college/",
         extra_meta='<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1741354477413638"></script>\n'
@@ -873,10 +937,7 @@ def main():
 {common_sec}
 {browse_sec}
 {empty_sec}
-<div class="action-grid">
-{upload_sec}
-{support_sec}
-</div>
+{hub_sec}
 {HOME_FOOTER_HTML}
 </main>
 </body>

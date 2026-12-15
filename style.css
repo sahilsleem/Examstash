@@ -110,13 +110,19 @@ main.sem-main{min-height:calc(100dvh - 54px);justify-content:center;padding-top:
 .chip-name b{font:500 13.5px/1.25 var(--tx);color:var(--in)}
 .chip-r i:empty{display:none}
 .chip-act{font:600 11px/1 var(--tx);padding:5px 10px;border-radius:var(--p);background:var(--sl);color:var(--at);white-space:nowrap}
-.action-grid{display:flex;flex-direction:column;gap:24px}
+.hub-group{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--bd);border-radius:var(--rl);box-shadow:var(--sh);overflow:hidden}
+.hub-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:13px 16px;border:none;border-bottom:1px solid var(--ln);background:transparent;color:var(--in);text-align:left;cursor:pointer;transition:background .15s}
+.hub-row:last-child{border-bottom:none}
+.hub-row:hover{background:var(--sl)}
+.hub-row .b-sub{font:400 12.5px/1.3 var(--tx)}
 .pricebox{padding:22px 20px;border-radius:24px;border:1px solid var(--bd);background:var(--bg);box-shadow:var(--shl);display:flex;flex-direction:column;gap:12px}
 .pb-title{margin:0;font:600 23px/1.12 var(--dp);letter-spacing:-.02em}
 .pb-p{margin:0;font:400 14px/1.55 var(--i2)}
 .btn-pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;height:46px;padding:0 22px;border-radius:var(--p);border:1px solid rgba(169,105,46,.2);background:var(--sl);color:var(--at);font:600 14.5px/1 var(--tx);cursor:pointer;transition:background .2s,border-color .2s,transform .25s var(--ez)}
 .btn-pill:hover{transform:translateY(-1px);background:rgba(169,105,46,.16);border-color:rgba(169,105,46,.38)}
 .btn-pill svg{width:16px;height:16px}
+.contrib-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cname{display:inline-flex;align-items:center;padding:6px 13px;border-radius:var(--p);border:1px solid var(--ln);background:var(--ct);font:500 13px/1.2 var(--tx);color:var(--in)}
 footer{padding-top:20px;border-top:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
 .info-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;font:500 12px/1.4 var(--tx);color:var(--mu)}
 .info-links a:hover{color:var(--at)}
@@ -162,10 +168,8 @@ body.has-fs .hdr-wrap{display:none}
 .spot-tag{font:600 10px/1.2 var(--tx);text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:var(--p);background:var(--gs);color:var(--at);flex-shrink:0}
 .spot-empty{padding:26px 12px;text-align:center;color:var(--mu);font-size:13px}
 .ff-card{padding:18px;border-radius:var(--rl);border:1px solid var(--bd);background:var(--bg);box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px}
-.upi-overlay{align-items:center;padding:16px 12px}
-.upi-box{max-width:390px}
-.upi-title{flex:1;font:700 16px/1.2 var(--dp);letter-spacing:-.02em}
-.upi-body{padding:16px;display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center}
+.upi-body{width:100%;max-width:400px;margin:0 auto;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.upi-lead{margin:0;font:400 14px/1.55 var(--tx);color:var(--i2)}
 .upi-amts{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .upi-chip{height:36px;border-radius:var(--p);border:1px solid var(--bd);background:var(--bg);color:var(--i2);font:600 13px/1 var(--tx);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .upi-chip:hover{background:var(--sl)}
@@ -189,8 +193,9 @@ body.has-fs .hdr-wrap{display:none}
   .browse-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .browse-grid .b-card{min-height:118px;padding:18px}
   .needs-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
-  .action-grid .pricebox{justify-content:space-between}
+  .hub-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hub-row{border-bottom:none;border-right:1px solid var(--ln);padding:16px 18px;min-height:76px}
+  .hub-row:last-child{border-right:none}
   .pdf-frame{height:760px}
 }
 @media (min-width:1120px){
